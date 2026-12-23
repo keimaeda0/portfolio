@@ -4,16 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#000000" />
   <meta
     name="description"
     content="Sovol SV06 Klipper conversion and 3D-printer systems integration by Kei Maeda."
   />
   <title>SV06 Systems Integration | Kei Maeda</title>
+  <link rel="preload" href="../fonts/mplus1-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 </head>
 
 <body>
-  <header class="site-header">
+  <header class="site-header wrap">
     <a class="logo" href="../index.html">KM</a>
 
     <nav aria-label="Main navigation">
@@ -23,102 +30,108 @@
   </header>
 
   <main>
-    <section class="project-hero">
-      <a class="back-link" href="../index.html#projects">← Back to projects</a>
+    <article class="wrap">
+      <header class="detail-head">
+        <a class="back-link" href="../index.html#projects">Back to projects</a>
+        <h1>SV06 Printer Systems Integration</h1>
+        <p class="lead">
+          Converted a Sovol SV06 from stock Marlin firmware into a Klipper-based prototyping system hosted on a Raspberry Pi 400.
+        </p>
+      </header>
 
-      <p class="eyebrow">03 — ADDITIVE MANUFACTURING</p>
-      <h1>SV06 Printer Systems Integration</h1>
+      <figure class="cover">
+        <img
+          src="Assets/web/printer-build.webp"
+          alt="Sovol SV06 printer during systems integration"
+          width="1152"
+          height="1135"
+          style="view-transition-name: sv06"
+        />
+        <figcaption>SV06 hardware and printer setup.</figcaption>
+      </figure>
 
-      <p class="hero-text">
-        Converted a Sovol SV06 from stock Marlin firmware into a
-        Klipper-based prototyping system hosted on a Raspberry Pi 400.
-      </p>
-    </section>
-
-    <section class="project-content">
-      <div class="project-intro">
+      <section class="about">
         <div>
           <h2>Overview</h2>
           <p>
-            Upgraded my Sovol SV06 from its old Marlin firmware to a new 
-            Klipper-based system hosted on a Raspberry Pi 400 and set up a 
-            browser-based control interface using Mainsail and Moonraker for 
-            remote printer management.
+            Upgraded my Sovol SV06 from its old Marlin firmware to a new Klipper-based system hosted on a Raspberry Pi 400 and set up a browser-based control interface using Mainsail and Moonraker for remote printer management.
           </p>
         </div>
-
         <div>
           <h2>Impact</h2>
           <p>
-            Previously, the printer only accepted SD cards for print files, 
-            but with a network-controlled printer, prints can be started, 
-            calibrated, and viewed from anywhere in the world,
+            Previously, the printer only accepted SD cards for print files, but with a network-controlled printer, prints can be started, calibrated, and viewed from anywhere in the world.
           </p>
         </div>
-      </div>
+      </section>
 
-      <div class="media-section">
-        <p class="eyebrow">PHOTO DOCUMENTATION</p>
+      <section class="detail-section">
         <h2>Build and configuration</h2>
-
-        <div class="media-grid">
-          <figure class="media-card">
+        <div class="photo-row">
+          <figure style="--ar: 2.112">
             <img
-              src="Assets/Images/sv06/printer-build.jpg"
-              alt="Sovol SV06 printer during systems integration"
-            />
-            <figcaption>SV06 hardware and printer setup.</figcaption>
-          </figure>
-
-          <figure class="media-card">
-            <img
-              src="Assets/Images/sv06/klipper-dashboard.png"
+              src="Assets/web/klipper-dashboard.webp"
               alt="Mainsail dashboard used to manage the SV06 printer"
+              width="1280"
+              height="606"
+              loading="lazy"
             />
             <figcaption>Mainsail interface for printer control and monitoring.</figcaption>
           </figure>
-
-          <figure class="media-card">
+          <figure style="--ar: 1.788">
             <img
-              src="Assets/Images/sv06/videofeed.jpg"
+              src="Assets/web/videofeed.webp"
               alt="Live video feed from the modified Sovol SV06 printer"
+              width="397"
+              height="222"
+              loading="lazy"
             />
             <figcaption>Live video feed example from the modified SV06 printer.</figcaption>
           </figure>
         </div>
-      </div>
+      </section>
 
-      <div class="media-section">
-        <p class="eyebrow">VIDEO</p>
-        <h2>Printer operation</h2>
+      <section class="detail-section split">
+        <div>
+          <h2>System components</h2>
+          <ul class="technical-list">
+            <li>Sovol SV06 FDM 3D printer</li>
+            <li>Raspberry Pi 400 as the Klipper host</li>
+            <li>Klipper firmware and printer configuration</li>
+            <li>Mainsail web interface and Moonraker API service</li>
+            <li>Custom tuning and configuration work, including StealthChop-related settings</li>
+          </ul>
+        </div>
+        <figure>
+          <video
+            src="Assets/videos/sv06/printercalibration.mp4"
+            poster="Assets/web/printercalibration-poster.webp"
+            width="619"
+            height="1100"
+            aria-label="Remote printer calibration"
+            controls
+            playsinline
+            preload="none"
+          ></video>
+          <figcaption>Remote printer calibration.</figcaption>
+        </figure>
+      </section>
 
-        <video class="project-video project-video-small" controls preload="metadata">
-          <source src="Assets/videos/sv06/printercalibration.mp4" type="video/mp4" />
-          Your browser does not support embedded video.
-        </video>
-
-        <p class="media-note">
-          Remote printer calibration
-        </p>
-      </div>
-
-      <div class="media-section">
-        <p class="eyebrow">TECHNICAL NOTES</p>
-        <h2>System components</h2>
-
-        <ul class="technical-list">
-          <li>Sovol SV06 FDM 3D printer</li>
-          <li>Raspberry Pi 400 as the Klipper host</li>
-          <li>Klipper firmware and printer configuration</li>
-          <li>Mainsail web interface and Moonraker API service</li>
-          <li>Custom tuning and configuration work, including StealthChop-related settings</li>
-        </ul>
-      </div>
-    </section>
+      <nav class="next-project" aria-label="Next project">
+        <div>
+          <p>Next project</p>
+          <p class="title">TAMSformers Robotics</p>
+        </div>
+        <a class="button" href="robotics.html" aria-label="View project: TAMSformers Robotics">View project</a>
+      </nav>
+    </article>
   </main>
 
-  <footer>
+
+  <footer class="site-footer">
     <p>© 2026 Kei Maeda. Built with HTML, CSS, and GitHub Pages.</p>
   </footer>
+
+  <script src="../script.js"></script>
 </body>
 </html>

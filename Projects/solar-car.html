@@ -4,16 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#000000" />
   <meta
     name="description"
     content="Solar Car Initiative work by Kei Maeda: electrical systems and testing for a student-built solar vehicle."
   />
   <title>Solar Car Team | Kei Maeda</title>
+  <link rel="preload" href="../fonts/mplus1-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 </head>
 
 <body>
-  <header class="site-header">
+  <header class="site-header wrap">
     <a class="logo" href="../index.html">KM</a>
 
     <nav aria-label="Main navigation">
@@ -23,128 +30,130 @@
   </header>
 
   <main>
-    <section class="project-hero">
-      <a class="back-link" href="../index.html#projects">← Back to projects</a>
+    <article class="wrap">
+      <header class="detail-head">
+        <a class="back-link" href="../index.html#projects">Back to projects</a>
+        <h1>TAMS Solar Car Team</h1>
+        <p class="lead">
+          Electrical Lead for the first-year high school solar car team.
+        </p>
+      </header>
 
-      <p class="eyebrow">02 — SOLAR ENERGY</p>
-      <h1>TAMS Solar Car Team</h1>
+      <figure class="cover">
+        <img
+          src="Assets/web/panellayout.webp"
+          alt="Panel layout for the solar array"
+          width="2000"
+          height="1167"
+          style="view-transition-name: solar-car"
+        />
+        <figcaption>Panel layout for the solar array.</figcaption>
+      </figure>
 
-      <p class="hero-text">
-        Electrical Lead for the first-year high school solar car team.
-      </p>
-    </section>
-
-    <section class="project-content">
-      <div class="project-intro">
+      <section class="about">
         <div>
           <h2>Overview</h2>
           <p>
-            Helped start and organize a nonprofit-led solar car team at TAMS, 
-            developing a golf-cart style solar car with a 48V electrical system.
-            The frame is made out of aluminum and follows industry safety standards
+            Helped start and organize a nonprofit-led solar car team at TAMS, developing a golf-cart style solar car with a 48V electrical system. The frame is made out of aluminum and follows industry safety standards.
           </p>
         </div>
-
         <div>
-          <h2>My Contribution</h2>
+          <h2>My contribution</h2>
           <p>
-            I designed and built the entire electrical system, 
-            communicating with manufacturers and professionals.
-            The electrical system is controlled by a 12V system
-            and the drive power comes from a 48V battery pack.
+            I designed and built the entire electrical system, communicating with manufacturers and professionals. The electrical system is controlled by a 12V system and the drive power comes from a 48V battery pack.
           </p>
         </div>
-      </div>
+      </section>
 
-      <div class="media-section">
-        <p class="eyebrow">PHOTO DOCUMENTATION</p>
+      <section class="detail-section">
         <h2>Build and testing</h2>
-
-        <div class="media-grid">
-          <figure class="media-card">
+        <div class="photo-row">
+          <figure style="--ar: 0.562">
             <img
-              src="Assets/Images/solar-car/battery.jpg"
+              src="Assets/web/battery.webp"
               alt="48V battery on the frame"
+              width="1125"
+              height="2000"
+              loading="lazy"
             />
             <figcaption>48V battery on the frame.</figcaption>
           </figure>
-
-          <figure class="media-card">
+          <figure style="--ar: 1.778">
             <img
-              src="Assets/Images/solar-car/panellayout.jpg"
-              alt="Panel layout for the solar array"
-            />
-            <figcaption>Panel layout for the solar array.</figcaption>
-          </figure>
-
-          <figure class="media-card">
-            <img
-              src="Assets/Images/solar-car/dashboarddesign.jpg"
+              src="Assets/web/dashboarddesign.webp"
               alt="Dashboard design for 12V control system"
+              width="2000"
+              height="1125"
+              loading="lazy"
             />
             <figcaption>Dashboard design for 12V control system.</figcaption>
           </figure>
         </div>
-      </div>
+      </section>
 
-      <div class="media-section">
-        <p class="eyebrow">SCHEMATICS</p>
+      <section class="detail-section">
         <h2>Electrical schematics</h2>
-
-        <div class="carousel carousel-compact">
-          <button class="carousel-btn carousel-prev" type="button" aria-label="Previous schematic">&#8249;</button>
-
-          <div class="carousel-track">
-            <figure class="carousel-slide">
-              <img
-                src="Assets/Images/solar-car/schematic-12v.jpg"
-                alt="12V electrical system schematic"
-              />
-              <figcaption>12V control system schematic.</figcaption>
-            </figure>
-
-            <figure class="carousel-slide">
-              <img
-                src="Assets/Images/solar-car/schematic-48v.jpg"
-                alt="48V electrical system schematic"
-              />
-              <figcaption>48V drive power schematic.</figcaption>
-            </figure>
-          </div>
-
-          <button class="carousel-btn carousel-next" type="button" aria-label="Next schematic">&#8250;</button>
+        <div class="photo-row">
+          <figure class="schematic" style="--ar: 1.294">
+            <img
+              src="Assets/Images/solar-car/schematic-12v.jpg"
+              alt="12V electrical system schematic"
+              width="2200"
+              height="1700"
+              loading="lazy"
+            />
+            <figcaption>12V control system schematic.</figcaption>
+          </figure>
+          <figure class="schematic" style="--ar: 1.294">
+            <img
+              src="Assets/Images/solar-car/schematic-48v.jpg"
+              alt="48V electrical system schematic"
+              width="2200"
+              height="1700"
+              loading="lazy"
+            />
+            <figcaption>48V drive power schematic.</figcaption>
+          </figure>
         </div>
-      </div>
+      </section>
 
-      <div class="media-section">
-        <p class="eyebrow">VIDEO</p>
-        <h2>Turn signal and hazard testing</h2>
+      <section class="detail-section split">
+        <div>
+          <h2>System components</h2>
+          <ul class="technical-list">
+            <li>Solar array wiring and panel integration</li>
+            <li>Battery management and low-voltage electrical systems</li>
+            <li>Power budgeting across array, battery, and motor controller</li>
+            <li>Team-based design reviews and iteration</li>
+          </ul>
+        </div>
+        <figure>
+          <video
+            src="Assets/videos/solar-car/blinkertest.mp4"
+            poster="Assets/web/blinkertest-poster.webp"
+            width="720"
+            height="880"
+            aria-label="Turn signal and hazard testing"
+            controls
+            playsinline
+            preload="none"
+          ></video>
+          <figcaption>Turn signal and hazard testing.</figcaption>
+        </figure>
+      </section>
 
-        <video class="project-video project-video-small" controls preload="metadata">
-          <source src="Assets/videos/solar-car/blinkertest.mp4" type="video/mp4" />
-          Your browser does not support embedded video.
-        </video>
-
-        <p class="media-note">
-          Turn signal and hazard testing
-        </p>
-      </div>
-
-      <div class="media-section">
-        <p class="eyebrow">TECHNICAL NOTES</p>
-        <h2>System components</h2>
-
-        <ul class="technical-list">
-          <li>Solar array wiring and panel integration</li>
-          <li>Battery management and low-voltage electrical systems</li>
-          <li>Power budgeting across array, battery, and motor controller</li>
-          <li>Team-based design reviews and iteration</li>
-        </ul>
-      </div>
-    </section>
+      <nav class="next-project" aria-label="Next project">
+        <div>
+          <p>Next project</p>
+          <p class="title">3D Printer Systems Integration</p>
+        </div>
+        <a class="button" href="sv06.html" aria-label="View project: 3D Printer Systems Integration">View project</a>
+      </nav>
+    </article>
   </main>
 
-  <footer>
+
+  <footer class="site-footer">
     <p>© 2026 Kei Maeda. Built with HTML, CSS, and GitHub Pages.</p>
   </footer>
 
