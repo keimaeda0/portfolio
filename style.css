@@ -499,9 +499,7 @@ figure .player video {
   height: 84px;
   translate: -50% -50%;
   border-radius: 50%;
-  background: rgb(0 0 0 / 0.45);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgb(0 0 0 / 0.6);
   box-shadow:
     inset 0 -4px 5px -2px var(--white),
     inset 0 0 0 1px rgb(255 255 255 / 0.25),
@@ -740,7 +738,7 @@ figure .player video {
 }
 
 /* Cursor: a dot on the pointer and a circle that trails it.
-   Difference blending keeps both visible over photos. */
+   A dark edge keeps both visible over photos without blending the page. */
 
 .cursor {
   position: fixed;
@@ -754,7 +752,6 @@ figure .player video {
   overflow: hidden;
   background: none;
   pointer-events: none;
-  mix-blend-mode: difference;
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -776,6 +773,7 @@ figure .player video {
   height: 7px;
   margin: -3.5px 0 0 -3.5px;
   background: var(--white);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
 }
 
 .cursor-ring {
@@ -790,6 +788,7 @@ figure .player video {
   inset: 0;
   border: 1.5px solid var(--white);
   border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(0 0 0 / 0.45);
   transition: transform 0.25s;
 }
 

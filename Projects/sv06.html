@@ -42,6 +42,9 @@
       <figure class="cover">
         <img
           src="Assets/web/printer-build.webp"
+          decoding="async"
+          srcset="Assets/web/printer-build-1080.webp 1080w, Assets/web/printer-build.webp 1152w"
+          sizes="(max-width: 680px) 92vw, 1280px"
           alt="Sovol SV06 printer during systems integration"
           width="1152"
           height="1135"
@@ -71,6 +74,9 @@
           <figure style="--ar: 2.112">
             <img
               src="Assets/web/klipper-dashboard.webp"
+              decoding="async"
+              srcset="Assets/web/klipper-dashboard-1080.webp 1080w, Assets/web/klipper-dashboard.webp 1280w"
+              sizes="(max-width: 680px) 92vw, 1280px"
               alt="Mainsail dashboard used to manage the SV06 printer"
               width="1280"
               height="606"
@@ -81,6 +87,7 @@
           <figure style="--ar: 1.788">
             <img
               src="Assets/web/videofeed.webp"
+              decoding="async"
               alt="Live video feed from the modified Sovol SV06 printer"
               width="397"
               height="222"
@@ -104,7 +111,7 @@
         </div>
         <figure>
           <video
-            src="Assets/videos/sv06/printercalibration.mp4"
+            src="Assets/web/videos/printercalibration.mp4"
             data-duration="17.7"
             poster="Assets/web/printercalibration-poster.webp"
             width="619"

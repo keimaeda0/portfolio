@@ -96,9 +96,10 @@
     ])
   );
 
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Touch screens have no mouse to follow, so they get one still frame.
+  const still = matchMedia("(prefers-reduced-motion: reduce), (hover: none)").matches;
   const REST_ANGLE = Math.PI / 2; // Light from below.
-  const now = { x: 0, angle: REST_ANGLE, glow: reducedMotion ? 1 : 0 };
+  const now = { x: 0, angle: REST_ANGLE, glow: still ? 1 : 0 };
   const goal = { x: 0, angle: REST_ANGLE, glow: 1 };
   let fontSize = 0;
   let reach = 0;
@@ -138,7 +139,7 @@
   };
 
   const resize = () => {
-    const scale = Math.min(devicePixelRatio || 1, 2);
+    const scale = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(holder.clientWidth * scale);
     canvas.height = Math.round(holder.clientHeight * scale);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -170,7 +171,7 @@
     holder.classList.remove("is-drawn");
     canvas.remove();
   });
-  if (reducedMotion) return;
+  if (still) return;
   wake();
 
   hero.addEventListener("pointermove", (event) => {
