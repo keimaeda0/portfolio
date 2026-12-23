@@ -1,78 +1,117 @@
-console.log("Kei Maeda portfolio loaded.");
+// Click a photo to enlarge it.
+const photos = document.querySelectorAll("figure img");
 
-document.querySelectorAll(".carousel").forEach((carousel) => {
-  const track = carousel.querySelector(".carousel-track");
-  const prevBtn = carousel.querySelector(".carousel-prev");
-  const nextBtn = carousel.querySelector(".carousel-next");
-
-  const scrollByOneSlide = (direction) => {
-    const slide = track.querySelector(".carousel-slide");
-    if (!slide) return;
-    track.scrollBy({ left: direction * slide.offsetWidth, behavior: "smooth" });
-  };
-
-  prevBtn.addEventListener("click", () => scrollByOneSlide(-1));
-  nextBtn.addEventListener("click", () => scrollByOneSlide(1));
-});
-
-const zoomableImages = document.querySelectorAll(".carousel-slide img");
-
-if (zoomableImages.length) {
-  const lightbox = document.createElement("div");
+if (photos.length) {
+  const lightbox = document.createElement("dialog");
   lightbox.className = "lightbox";
-  lightbox.hidden = true;
+  lightbox.setAttribute("aria-label", "Enlarged photo");
   lightbox.innerHTML = `
-    <button class="lightbox-close" type="button" aria-label="Close enlarged image">&times;</button>
-    <img class="lightbox-img" alt="" />
-    <p class="lightbox-caption"></p>
+    <img alt="" />
+    <p></p>
+    <button class="button" type="button">Close</button>
   `;
   document.body.append(lightbox);
 
-  const lightboxImg = lightbox.querySelector(".lightbox-img");
-  const lightboxCaption = lightbox.querySelector(".lightbox-caption");
-  const closeBtn = lightbox.querySelector(".lightbox-close");
-  let lastFocused = null;
+  const large = lightbox.querySelector("img");
+  const caption = lightbox.querySelector("p");
 
-  const openLightbox = (img) => {
-    lastFocused = img;
-    lightboxImg.src = img.currentSrc || img.src;
-    lightboxImg.alt = img.alt;
+  photos.forEach((photo) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "zoom";
+    button.setAttribute("aria-label", `Enlarge photo: ${photo.alt}`);
+    photo.replaceWith(button);
+    button.append(photo);
 
-    const caption = img.closest("figure")?.querySelector("figcaption");
-    lightboxCaption.textContent = caption ? caption.textContent : "";
-
-    lightbox.hidden = false;
-    document.body.classList.add("lightbox-open");
-    closeBtn.focus();
-  };
-
-  const closeLightbox = () => {
-    lightbox.hidden = true;
-    lightboxImg.removeAttribute("src");
-    document.body.classList.remove("lightbox-open");
-    if (lastFocused) lastFocused.focus();
-  };
-
-  zoomableImages.forEach((img) => {
-    img.classList.add("zoomable");
-    img.tabIndex = 0;
-    img.setAttribute("role", "button");
-    img.title = "Click to enlarge";
-
-    img.addEventListener("click", () => openLightbox(img));
-    img.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openLightbox(img);
-      }
+    button.addEventListener("click", () => {
+      const figure = button.closest("figure");
+      large.src = photo.currentSrc || photo.src;
+      large.alt = photo.alt;
+      caption.textContent = figure.querySelector("figcaption")?.textContent ?? "";
+      lightbox.classList.toggle("is-schematic", figure.classList.contains("schematic"));
+      lightbox.showModal();
     });
   });
 
-  closeBtn.addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", (event) => {
-    if (event.target !== lightboxImg) closeLightbox();
+  // Escape closes a dialog by itself; a click anywhere does too.
+  lightbox.addEventListener("click", () => lightbox.close());
+}
+
+// Cursor: the dot sits on the pointer, the circle eases after it, so the
+// faster the mouse moves the further the circle falls behind.
+const hasMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (hasMouse && !reducedMotion) {
+  const CATCH_UP = 11; // Higher closes the gap sooner.
+
+  const cursor = document.createElement("div");
+  cursor.className = "cursor";
+  cursor.setAttribute("aria-hidden", "true");
+  cursor.innerHTML = `<i class="cursor-ring"></i><i class="cursor-dot"></i>`;
+  document.body.append(cursor);
+
+  const [ring, dot] = cursor.children;
+  const pointer = { x: 0, y: 0 };
+  const trail = { x: 0, y: 0 };
+  let visible = false;
+  let frame = 0;
+  let lastTime = 0;
+
+  const place = (element, { x, y }) => {
+    element.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  };
+
+  const follow = (time) => {
+    const elapsed = Math.min((time - lastTime) / 1000, 0.05);
+    lastTime = time;
+    const step = 1 - Math.exp(-CATCH_UP * elapsed);
+    trail.x += (pointer.x - trail.x) * step;
+    trail.y += (pointer.y - trail.y) * step;
+
+    const settled = Math.hypot(pointer.x - trail.x, pointer.y - trail.y) < 0.1;
+    if (settled) Object.assign(trail, pointer);
+    place(ring, trail);
+    frame = settled ? 0 : requestAnimationFrame(follow);
+  };
+
+  const setVisible = (next) => {
+    visible = next;
+    cursor.classList.toggle("is-visible", next);
+    document.documentElement.classList.toggle("has-cursor", next);
+  };
+
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    place(dot, pointer);
+
+    // Video controls keep the normal cursor.
+    const overVideo = event.target.closest?.("video");
+    if (visible === Boolean(overVideo)) {
+      if (!visible) Object.assign(trail, pointer);
+      setVisible(!overVideo);
+    }
+    cursor.classList.toggle("over-link", Boolean(event.target.closest?.("a, button")));
+
+    if (!frame) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(follow);
+    }
   });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
-  });
+
+  document.addEventListener("pointerdown", () => cursor.classList.add("is-pressed"));
+  document.addEventListener("pointerup", () => cursor.classList.remove("is-pressed"));
+  document.addEventListener("dragend", () => cursor.classList.remove("is-pressed"));
+  document.documentElement.addEventListener("mouseleave", () => setVisible(false));
+
+  // An open dialog covers the whole page, so the cursor moves inside it.
+  const dialog = document.querySelector("dialog");
+  if (dialog) {
+    new MutationObserver(() => {
+      (dialog.open ? dialog : document.body).append(cursor);
+      cursor.classList.remove("over-link");
+    }).observe(dialog, { attributeFilter: ["open"] });
+  }
 }

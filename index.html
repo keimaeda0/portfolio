@@ -4,51 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#000000" />
   <meta
     name="description"
     content="Engineering portfolio of Kei Maeda: energy research, robotics, additive manufacturing, and systems engineering."
   />
   <title>Kei Maeda | Engineering Portfolio</title>
+  <link rel="preload" href="fonts/mplus1-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 </head>
 
 <body>
-  <script>
-    if ("scrollRestoration" in history) {
-      history.scrollRestoration = "manual";
-    }
-
-    if (sessionStorage.getItem("introPlayed")) {
-      document.documentElement.classList.add("intro-skip");
-    } else {
-      sessionStorage.setItem("introPlayed", "1");
-      document.documentElement.classList.add("intro-lock");
-
-      const jumpToTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      jumpToTop();
-      window.addEventListener("load", jumpToTop);
-
-      window.addEventListener("DOMContentLoaded", () => {
-        const overlay = document.querySelector(".intro-overlay");
-        overlay.addEventListener("animationend", () => {
-          document.documentElement.classList.remove("intro-lock");
-          jumpToTop();
-        });
-      });
-    }
-  </script>
-
-  <div class="intro-overlay" aria-hidden="true">
-    <p class="intro-mark">KM</p>
-    <p class="intro-tagline">ENGINEERING • RESEARCH</p>
-  </div>
-
-  <header class="site-header">
+  <header class="site-header wrap">
     <a class="logo" href="#home">KM</a>
 
     <nav aria-label="Main navigation">
@@ -59,99 +31,118 @@
 
   <main>
     <section class="hero" id="home">
-      <h1>Kei Maeda</h1>
+      <div class="hero-name">
+        <h1>Kei Maeda</h1>
+      </div>
+
       <p class="hero-text">
-        Student engineer at the Texas Academy of Mathematics and Science (TAMS) working on real systems in energy storage,
-        solar vehicles, robotics, and additive manufacturing.
+        Student engineer at the Texas Academy of Mathematics and Science (TAMS)
+        working on real systems in energy storage, solar vehicles, robotics, and
+        additive manufacturing.
       </p>
 
       <div class="hero-actions">
-        <a class="button primary" href="#projects">View projects</a>
-        <a class="button secondary" href="#contact">Contact me</a>
+        <a class="button" href="#projects">View projects</a>
+        <a class="button" href="#contact">Contact me</a>
       </div>
     </section>
 
-    <section class="section" id="projects">
+    <section class="projects wrap" id="projects">
       <div class="section-heading">
-        <p class="eyebrow">SELECTED WORK</p>
         <h2>Projects</h2>
-        <p>
-          Work I have directly contributed to.
-        </p>
+        <p>Work I have directly contributed to.</p>
       </div>
 
       <div class="project-grid">
-        <a class="project-card project-link" href="Projects/battery-research.html">
-  <div class="project-number">01</div>
-  <h3>Lithium-Sulfur Battery Research</h3>
-  <p>
-    Investigated lower-cost cathode materials and evaluated electrochemical
-    performance through controlled cycling tests in a university lab setting.
-  </p>
-</a>
+        <a class="project-card" href="Projects/battery-research.html">
+          <img
+            src="Projects/Assets/web/lab-setup.webp"
+            alt=""
+            width="1948"
+            height="2000"
+            style="view-transition-name: battery-research"
+            loading="lazy"
+          />
+          <div class="card-text">
+            <p class="field">Energy storage</p>
+            <h3>Lithium-Sulfur Battery Research</h3>
+            <p class="summary">
+              Investigated lower-cost cathode materials and evaluated electrochemical performance through controlled cycling tests in a university lab setting.
+            </p>
+          </div>
+        </a>
 
-        <a class="project-card project-link" href="Projects/solar-car.html">
-  <div class="project-number">02</div>
-  <h3>TAMS Solar Car Team</h3>
-  <p>
-    Helped start and organize a nonprofit-led solar car team at TAMS, developing 
-    a golf-cart style solar car with a 48V electrical system.
-  </p>
-</a>
+        <a class="project-card" href="Projects/solar-car.html">
+          <img
+            src="Projects/Assets/web/panellayout.webp"
+            alt=""
+            width="2000"
+            height="1167"
+            style="view-transition-name: solar-car"
+            loading="lazy"
+          />
+          <div class="card-text">
+            <p class="field">Solar energy</p>
+            <h3>TAMS Solar Car Team</h3>
+            <p class="summary">
+              Helped start and organize a nonprofit-led solar car team at TAMS, developing a golf-cart style solar car with a 48V electrical system.
+            </p>
+          </div>
+        </a>
 
-        <a class="project-card project-link" href="Projects/sv06.html">
-  <div class="project-number">03</div>
-  <h3>3D Printer Systems Integration</h3>
-  <p>
-    Converted a Sovol SV06 from stock firmware into a Klipper-based
-    prototyping system hosted on a Raspberry Pi 400.
-  </p>
-</a>
+        <a class="project-card" href="Projects/sv06.html">
+          <img
+            src="Projects/Assets/web/printer-build.webp"
+            alt=""
+            width="1152"
+            height="1135"
+            style="view-transition-name: sv06"
+            loading="lazy"
+          />
+          <div class="card-text">
+            <p class="field">Additive manufacturing</p>
+            <h3>3D Printer Systems Integration</h3>
+            <p class="summary">
+              Converted a Sovol SV06 from stock firmware into a Klipper-based prototyping system hosted on a Raspberry Pi 400.
+            </p>
+          </div>
+        </a>
 
-        <!-- Hidden for now — page still exists at Projects/support-study.html, just unlinked from the grid.
-        <a class="project-card project-link" href="Projects/support-study.html">
-  <div class="project-number">04</div>
-  <h3>3D Print Support Research</h3>
-  <p>
-    Studied how different support structure strategies affect print
-    strength, surface finish, and material usage in FDM printing.
-  </p>
-  <div class="tags">
-    <span>Additive Manufacturing</span>
-    <span>Materials Testing</span>
-    <span>Research</span>
-  </div>
-</a>
-        -->
+        <a class="project-card" href="Projects/robotics.html">
+          <img
+            src="Projects/Assets/web/robotics2.webp"
+            alt=""
+            width="1420"
+            height="2000"
+            style="view-transition-name: robotics"
+            loading="lazy"
+          />
+          <div class="card-text">
+            <p class="field">Robotics</p>
+            <h3>TAMSformers Robotics</h3>
+            <p class="summary">
+              Built and programmed competition robots as part of the TAMSformers robotics team, working across mechanical design and controls.
+            </p>
+          </div>
+        </a>
 
-        <a class="project-card project-link" href="Projects/robotics.html">
-  <div class="project-number">04</div>
-  <h3>TAMSformers Robotics</h3>
-  <p>
-    Built and programmed competition robots as part of the TAMSformers
-    robotics team, working across mechanical design and controls.
-  </p>
-</a>
+        <!-- Projects/support-study.html exists but is unlinked until its placeholders are filled in. -->
+      </div>
     </section>
 
-
-    <section class="section contact-section" id="contact">
-      <p class="eyebrow">CONTACT</p>
+    <section class="contact wrap" id="contact">
       <h2>Let’s connect.</h2>
-      <p>
-        For research, engineering, or collaboration inquiries:
-      </p>
-
-      <div class="contact-links">
-        <a href="mailto:keimaedatexas@gmail.com">Email</a>
-      </div>
+      <p>For research, engineering, or collaboration inquiries:</p>
+      <a class="button" href="mailto:keimaedatexas@gmail.com">Email me</a>
     </section>
   </main>
 
-  <footer>
+
+  <footer class="site-footer">
     <p>© 2026 Kei Maeda. Built with HTML, CSS, and GitHub Pages.</p>
   </footer>
 
+  <script src="hero.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
