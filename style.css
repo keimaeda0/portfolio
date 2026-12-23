@@ -514,6 +514,7 @@ figure .player video {
 /* The play button is the same eclipse as the lens over the name. */
 .player-big {
   position: absolute;
+  z-index: 1;
   top: 50%;
   left: 50%;
   width: 84px;
@@ -562,8 +563,21 @@ figure .player video {
   opacity: 0;
 }
 
-.player.is-idle .player-bar {
+.player.is-idle .player-bar,
+.player:not(.has-started):not(:hover):not(:focus-within) .player-bar {
   pointer-events: none;
+}
+
+/* The wide video is short on a phone, so its controls take less height. */
+@media (max-width: 680px) {
+  .wide-video .player-big {
+    width: 60px;
+    height: 60px;
+  }
+
+  .wide-video .player-bar {
+    padding-top: 12px;
+  }
 }
 
 /* A thin line of light with a bright head. */
