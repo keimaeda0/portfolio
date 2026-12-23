@@ -25,7 +25,7 @@ if (photos.length) {
 
     button.addEventListener("click", () => {
       const figure = button.closest("figure");
-      large.src = photo.currentSrc || photo.src;
+      large.src = photo.src;
       large.alt = photo.alt;
       caption.textContent = figure.querySelector("figcaption")?.textContent ?? "";
       lightbox.classList.toggle("is-schematic", figure.classList.contains("schematic"));
@@ -87,8 +87,10 @@ videos.forEach((video) => {
     const done = length() ? video.currentTime / length() : 0;
     seek.value = Math.round(done * 1000);
     seek.style.setProperty("--done", `${done * 100}%`);
-    seek.setAttribute("aria-valuetext", `${clock(video.currentTime)} of ${clock(length())}`);
-    time.textContent = `${clock(video.currentTime)} / ${clock(length())}`;
+    const label = `${clock(video.currentTime)} / ${clock(length())}`;
+    if (time.textContent === label) return;
+    time.textContent = label;
+    seek.setAttribute("aria-valuetext", label.replace("/", "of"));
   };
   const run = () => {
     paint();
