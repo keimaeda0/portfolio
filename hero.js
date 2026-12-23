@@ -1,7 +1,9 @@
 // The name on the home page, seen through a glass lens lit like an eclipse.
 // The lens slides along the name with the mouse and its light turns to face it.
-// Nothing runs while the mouse is still. Without WebGL the plain heading shows.
+// Nothing runs while the mouse is still. Touch screens have no mouse to move it,
+// so there, and without WebGL, the plain heading shows.
 (async () => {
+  if (matchMedia("(hover: none)").matches) return;
   const holder = document.querySelector(".hero-name");
   const heading = holder.querySelector("h1");
   const hero = document.querySelector(".hero");
@@ -96,8 +98,7 @@
     ])
   );
 
-  // Touch screens have no mouse to follow, so they get one still frame.
-  const still = matchMedia("(prefers-reduced-motion: reduce), (hover: none)").matches;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const REST_ANGLE = Math.PI / 2; // Light from below.
   const now = { x: 0, angle: REST_ANGLE, glow: still ? 1 : 0 };
   const goal = { x: 0, angle: REST_ANGLE, glow: 1 };

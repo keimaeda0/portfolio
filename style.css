@@ -269,7 +269,8 @@ video {
 }
 
 .project-card:hover img,
-.project-card:focus-visible img {
+.project-card:focus-visible img,
+.project-card.is-lit img {
   filter: none;
 }
 
@@ -915,6 +916,14 @@ figure .player video {
     flex-direction: column;
     align-items: flex-start;
     margin-block: 104px 56px;
+  }
+}
+
+/* Touch screens show the name without the lens, so it needs less room. */
+@media (hover: none) {
+  .hero-name {
+    height: auto;
+    padding-block: 40px 32px;
   }
 }
 
