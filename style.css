@@ -273,6 +273,12 @@ video {
   filter: none;
 }
 
+/* A lone last card spans the row instead of leaving a gap. */
+.project-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  aspect-ratio: 8 / 3;
+}
+
 .card-text {
   position: relative;
   padding: 112px 28px 26px;
@@ -444,6 +450,21 @@ figcaption {
 
  .video-row video {
   aspect-ratio: 9 / 16;
+}
+
+.video-row.pair {
+  grid-template-columns: repeat(2, minmax(0, 360px));
+}
+
+.wide-video {
+  max-width: 744px;
+  margin-top: 40px;
+}
+
+.note {
+  max-width: 36rem;
+  margin-top: 16px;
+  color: #b4b4b4;
 }
 
 /* Video player */
@@ -851,7 +872,8 @@ figure .player video {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .project-card {
+  .project-card,
+  .project-card:last-child:nth-child(odd) {
     aspect-ratio: auto;
     min-height: 380px;
   }
@@ -866,6 +888,10 @@ figure .player video {
 
   .photo-row figure {
     flex: none;
+  }
+
+  .video-row.pair {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .video-row figure {
