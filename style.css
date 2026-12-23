@@ -442,8 +442,191 @@ figcaption {
   margin-top: 40px;
 }
 
-.video-row video {
+ .video-row video {
   aspect-ratio: 9 / 16;
+}
+
+/* Video player */
+
+.player {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--black);
+}
+
+figure .player video {
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.player button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.player button[hidden] {
+  display: none;
+}
+
+.player svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.player svg .solid {
+  fill: currentColor;
+}
+
+/* The play button is the same eclipse as the lens over the name. */
+.player-big {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 -4px 5px -2px var(--white),
+    inset 0 0 0 1px rgb(255 255 255 / 0.25),
+    0 14px 34px -8px rgb(255 255 255 / 0.45);
+  transition: opacity 0.3s, scale 0.3s, box-shadow 0.3s;
+}
+
+.player .player-big svg {
+  width: 28px;
+  height: 28px;
+}
+
+.player-big:hover {
+  scale: 1.07;
+  box-shadow:
+    inset 0 -6px 8px -2px var(--white),
+    inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    0 18px 44px -6px rgb(255 255 255 / 0.6);
+}
+
+.is-playing .player-big {
+  visibility: hidden;
+  opacity: 0;
+  scale: 1.3;
+  transition: opacity 0.3s, scale 0.3s, visibility 0s 0.3s;
+}
+
+.player-bar {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 40px 14px 8px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.85));
+  transition: opacity 0.3s;
+}
+
+/* Before the first play only the eclipse shows over the still. */
+.player:not(.has-started):not(:hover):not(:focus-within) .player-bar,
+.player.is-idle:not(:has(:focus-visible)) .player-bar {
+  opacity: 0;
+}
+
+.player.is-idle .player-bar {
+  pointer-events: none;
+}
+
+/* A thin line of light with a bright head. */
+.player-seek {
+  --done: 0%;
+  display: block;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.player-seek::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(90deg, var(--white) var(--done), rgb(255 255 255 / 0.25) var(--done));
+}
+
+.player-seek::-moz-range-track {
+  height: 2px;
+  background: linear-gradient(90deg, var(--white) var(--done), rgb(255 255 255 / 0.25) var(--done));
+}
+
+.player-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 10px 3px rgb(255 255 255 / 0.55);
+}
+
+.player-seek::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 10px 3px rgb(255 255 255 / 0.55);
+}
+
+.player-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.player-row button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: none;
+}
+
+.player-row button:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.player-time {
+  margin-right: auto;
+  padding-left: 4px;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.player:fullscreen {
+  border: 0;
+  border-radius: 0;
+}
+
+.player:fullscreen video {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.player.is-idle:fullscreen video {
+  cursor: none;
 }
 
 .split {
@@ -619,7 +802,7 @@ figcaption {
 }
 
 .has-cursor,
-.has-cursor *:not(video) {
+.has-cursor * {
   cursor: none !important;
 }
 
