@@ -178,6 +178,16 @@ videos.forEach((video) => {
   paint();
 });
 
+// Touch screens have no hover, so the card crossing mid-screen lights up.
+if (matchMedia("(hover: none)").matches) {
+  const middle = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => entry.target.classList.toggle("is-lit", entry.isIntersecting)),
+    { rootMargin: "-50% 0px -50% 0px" }
+  );
+  document.querySelectorAll(".project-card").forEach((card) => middle.observe(card));
+}
+
 // Cursor: the dot sits on the pointer, the circle eases after it, so the
 // faster the mouse moves the further the circle falls behind.
 const hasMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
